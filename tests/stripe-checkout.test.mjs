@@ -94,20 +94,32 @@ const realFetch = global.fetch;
   assert(sentParams.get('metadata[trial]') === '0', 'metadata[trial] is forced to 0 for Pro regardless of client input');
 }
 
-// ── 4. Founding Member checkout uses the real Founding price, forces no trial ──
+// ── 4. Founding Member checkout uses the real Founding price; trial is opt-in ──
+// The 3-day Founder trial was reintroduced 2026-09-21 (see checkout.js). The
+// slot is still only claimed at the first real charge (webhook.js), so a
+// client-requested trial is honoured for Founding — and only for Founding.
 {
   const stripeCapture = [];
   global.fetch = mockFetch({ stripeCapture, foundingClaimed: 10 }); // well under cap -> active
   const res = await onRequest({ env: ENV, request: req({
     tier: 'founding_member', billing: 'monthly', userId: 'u2',
-    trial: true, // attempted injection: client claims it wants a trial
+    trial: true,
   }) });
   assert(res.status === 200, `founding checkout succeeds when active (got ${res.status})`);
   const sentParams = stripeCapture[0];
   global.fetch = realFetch;
   assert(sentParams.get('line_items[0][price]') === ENV.STRIPE_PRICE_FOUNDING, `uses the real Founding price ID (got ${sentParams.get('line_items[0][price]')})`);
-  assert(sentParams.get('subscription_data[trial_period_days]') === null, 'Founding session never gets trial_period_days, even if the client requests trial:true');
-  assert(sentParams.get('metadata[trial]') === '0', 'metadata[trial] is forced to 0 for Founding regardless of client input');
+  assert(sentParams.get('subscription_data[trial_period_days]') === '3', 'Founding trial:true gets the 3-day trial');
+  assert(sentParams.get('metadata[trial]') === '1', 'metadata[trial] is 1 for a Founding trial checkout');
+}
+{
+  const stripeCapture = [];
+  global.fetch = mockFetch({ stripeCapture, foundingClaimed: 10 });
+  await onRequest({ env: ENV, request: req({ tier: 'founding_member', billing: 'monthly', userId: 'u2b' }) });
+  const sentParams = stripeCapture[0];
+  global.fetch = realFetch;
+  assert(sentParams.get('subscription_data[trial_period_days]') === null, 'Founding without trial:true is charged immediately (no trial_period_days)');
+  assert(sentParams.get('metadata[trial]') === '0', 'metadata[trial] is 0 for a non-trial Founding checkout');
   assert(sentParams.get('metadata[founding_member]') === 'true', 'metadata[founding_member]=true is set');
   assert(sentParams.get('metadata[plan_type]') === 'founding_member', 'metadata[plan_type]=founding_member is set');
 }
