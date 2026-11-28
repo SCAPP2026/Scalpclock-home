@@ -28,6 +28,20 @@ async function sendGA4Event(env, clientId, name, params) {
   }
 }
 
+// Stripe API 2025-03-31 ("basil") moved an invoice's subscription link from
+// invoice.subscription / invoice.subscription_details to
+// invoice.parent.subscription_details. Live invoices on this account use the
+// new shape, so reading only the old fields made both invoice handlers below
+// silently no-op (no user_id) — trial-conversion Founder claims, referral
+// commissions and payment-failed referral status were never recorded.
+// Reads both shapes so it keeps working regardless of the endpoint's API version.
+export function invoiceSubscription(inv) {
+  const details = inv?.parent?.subscription_details || inv?.subscription_details || null;
+  const raw = inv?.subscription || details?.subscription || null;
+  const subId = typeof raw === 'string' ? raw : (raw?.id || null);
+  return { subId, metadata: details?.metadata || {} };
+}
+
 export async function onRequest(context) {
   const { env, request } = context;
 
@@ -209,8 +223,9 @@ export async function onRequest(context) {
 
     case 'invoice.payment_failed': {
       const inv    = event.data.object;
-      const userId = inv.subscription_details?.metadata?.user_id;
-      console.log('Payment failed:', inv.customer_email, inv.id, 'user:', userId, 'subscription:', inv.subscription);
+      const { subId: invSubId, metadata: invSubMeta } = invoiceSubscription(inv);
+      const userId = invSubMeta.user_id;
+      console.log('Payment failed:', inv.customer_email, inv.id, 'user:', userId, 'subscription:', invSubId);
 
       // Same stale-subscription guard as customer.subscription.updated/deleted
       // (see isCurrentSubscription's comment) — a failed invoice tied to an
@@ -222,7 +237,7 @@ export async function onRequest(context) {
       // 'expired' with no change on Stripe's side — a delayed/retried
       // invoice.payment_failed for the deleted duplicate, unguarded, was the
       // only handler that could do that.
-      if (userId && env.SUPABASE_SERVICE_ROLE_KEY && (!inv.subscription || await isCurrentSubscription(userId, inv.subscription, env.SUPABASE_SERVICE_ROLE_KEY))) {
+      if (userId && env.SUPABASE_SERVICE_ROLE_KEY && (!invSubId || await isCurrentSubscription(userId, invSubId, env.SUPABASE_SERVICE_ROLE_KEY))) {
         await upsertProfile(userId, { id: userId, plan: 'expired', plan_expired_reason: 'payment_failed' }, env.SUPABASE_SERVICE_ROLE_KEY);
         await setReferralStatus(userId, 'inactive', env.SUPABASE_SERVICE_ROLE_KEY);
       }
@@ -231,7 +246,8 @@ export async function onRequest(context) {
 
     case 'invoice.payment_succeeded': {
       const inv    = event.data.object;
-      const userId = inv.subscription_details?.metadata?.user_id;
+      const { subId: invSubId, metadata: invSubMeta } = invoiceSubscription(inv);
+      const userId = invSubMeta.user_id;
       console.log('Payment succeeded:', inv.customer_email, inv.id, 'user:', userId, 'amount_paid:', inv.amount_paid, 'billing_reason:', inv.billing_reason);
 
       if (userId && env.SUPABASE_SERVICE_ROLE_KEY) {
@@ -247,7 +263,7 @@ export async function onRequest(context) {
         // shows Expired. $0 trial-creation invoices (amount_paid === 0)
         // must not flip plan early.
         if (inv.amount_paid > 0 && inv.billing_reason !== 'subscription_create'
-            && (!inv.subscription || await isCurrentSubscription(userId, inv.subscription, env.SUPABASE_SERVICE_ROLE_KEY))) {
+            && (!invSubId || await isCurrentSubscription(userId, invSubId, env.SUPABASE_SERVICE_ROLE_KEY))) {
           const patch = { id: userId, plan: 'pro', plan_expired_reason: null };
 
           // This is also where a Founding Member trial's slot gets claimed —
@@ -258,9 +274,9 @@ export async function onRequest(context) {
           // is idempotent per stripe_subscription_id ('duplicate' once a
           // founding_members row already exists), so this just no-ops after
           // month one.
-          const isFoundingSub = inv.subscription_details?.metadata?.founding_member === 'true';
+          const isFoundingSub = invSubMeta.founding_member === 'true';
           if (isFoundingSub) {
-            const founderResult = await recordFoundingMember(userId, inv.subscription, env.SUPABASE_SERVICE_ROLE_KEY);
+            const founderResult = await recordFoundingMember(userId, invSubId, env.SUPABASE_SERVICE_ROLE_KEY);
             if (founderResult === 'claimed') patch.founding_member = true;
             if (founderResult === 'rejected') {
               // Same rare race as checkout.session.completed's cap-race log,
@@ -270,7 +286,7 @@ export async function onRequest(context) {
               // Pro access regardless, don't hand out a Founder slot beyond
               // the cap, and flag for manual reconciliation.
               console.error('FOUNDING CAP RACE at trial conversion: claim rejected after successful charge. user:', userId,
-                'subscription:', inv.subscription, '— granted Pro access, no Founder slot assigned. Needs manual review.');
+                'subscription:', invSubId, '— granted Pro access, no Founder slot assigned. Needs manual review.');
             }
           }
 
