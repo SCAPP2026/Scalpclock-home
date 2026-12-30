@@ -1,4 +1,4 @@
-const CACHE = 'sc-v42';
+const CACHE = 'sc-v43';
 const STATIC = [
   '/',
   '/index.html',

@@ -1,7 +1,7 @@
 // ── FounderGuard — shared Pro/Founding-Member checkout safeguard ───────────
 // Included on every page with an "Upgrade to Pro" CTA (pricing.html,
 // index.html, signals.html, dashboard.html, settings.html) so a user who
-// clicks the $19.99 Pro option while $1.99 Founding Member spots are still
+// clicks the $19.99 Pro option while $4.99 Founding Member spots are still
 // available gets one clear chance to switch before Stripe checkout is ever
 // created — and so both plans get a final, unambiguous confirmation step
 // right before the Stripe redirect.
@@ -128,12 +128,12 @@
 
     const html = `
       <div class="fg-eyebrow">🔥 Wait</div>
-      <div class="fg-h">You may want the $1.99 Founder price</div>
+      <div class="fg-h">You may want the $4.99 Founder price</div>
       <div class="fg-body">You're about to start the regular Pro plan at $19.99/month. Founding Member pricing is still available. That price is locked for life, charged today.</div>
       <div class="fg-compare">
         <div class="fg-plan gold">
           <div class="fg-plan-name">FOUNDING MEMBER</div>
-          <div class="fg-plan-price">$1.99<span style="font-size:.6em;color:rgba(238,243,240,.55)">/mo</span></div>
+          <div class="fg-plan-price">$4.99<span style="font-size:.6em;color:rgba(238,243,240,.55)">/mo</span></div>
           <ul>
             <li><b>✓</b> Locked for life</li>
             <li><b>✓</b> Full Pro access</li>
@@ -153,10 +153,10 @@
           </ul>
         </div>
       </div>
-      <button type="button" class="fg-btn fg-btn-gold" data-fg="founding">🔥 CLAIM $1.99 FOUNDING MEMBER</button>
+      <button type="button" class="fg-btn fg-btn-gold" data-fg="founding">🔥 CLAIM $4.99 FOUNDING MEMBER</button>
       <button type="button" class="fg-btn fg-btn-ghost" data-fg="pro">Continue with $19.99 Pro</button>
       <button type="button" class="fg-why" data-fg="why">Why am I seeing this?</button>
-      <div class="fg-why-body" id="fgWhyBody">Some visitors have started the $19.99 Pro plan without noticing the $1.99 Founding Member offer next to it. This is just a chance to make sure you're getting the plan you actually want — pick either one, no penalty either way.</div>
+      <div class="fg-why-body" id="fgWhyBody">Some visitors have started the $19.99 Pro plan without noticing the $4.99 Founding Member offer next to it. This is just a chance to make sure you're getting the plan you actually want — pick either one, no penalty either way.</div>
     `;
 
     const result = await showModal(html, (modal, cleanup) => {
@@ -202,15 +202,15 @@
       <div class="fg-h">Confirm Your Founding Member Plan</div>
       <div class="fg-body" style="margin-bottom:10px;">ScalpClock Founding Member</div>
       <div class="fg-plan gold" style="margin-bottom:16px;">
-        <div class="fg-plan-price">$1.99<span style="font-size:.6em;color:rgba(238,243,240,.55)">/mo</span></div>
+        <div class="fg-plan-price">$4.99<span style="font-size:.6em;color:rgba(238,243,240,.55)">/mo</span></div>
         <ul>
           <li><b>✓</b> Price locked for life</li>
           <li><b>✓</b> Full Pro access</li>
           <li><b>✓</b> Founding Member benefits</li>
         </ul>
       </div>
-      <div class="fg-fine" style="margin-bottom:12px;">Charged today: $1.99. No free trial.</div>
-      <button type="button" class="fg-btn fg-btn-gold" data-fg="confirm">CONFIRM $1.99 FOUNDING MEMBER</button>
+      <div class="fg-fine" style="margin-bottom:12px;">Charged today: $4.99. No free trial.</div>
+      <button type="button" class="fg-btn fg-btn-gold" data-fg="confirm">CONFIRM $4.99 FOUNDING MEMBER</button>
       <button type="button" class="fg-btn fg-btn-ghost" data-fg="back">Go Back</button>
     `;
     const result = await showModal(html, (modal, cleanup) => {
@@ -222,9 +222,9 @@
 
   // ── Phase 7: 3-day free trial confirmation (Free-card entry point only) ──
   // Distinct from confirmFounding() above — that one is for the Founding
-  // Member card's immediate $1.99 charge. This is for the Free card's
+  // Member card's immediate $4.99 charge. This is for the Free card's
   // "Start 3-Day Free Trial" button, which hits the SAME founding_member
-  // Stripe tier but with trial:true, converting to $1.99/month automatically
+  // Stripe tier but with trial:true, converting to $4.99/month automatically
   // after 3 days (see checkout.js). The disclosure language here is the
   // load-bearing one — it must be unambiguous that a card is charged
   // automatically unless the customer cancels first.
@@ -237,11 +237,11 @@
         <div class="fg-plan-price">3 Days Free</div>
         <ul>
           <li><b>✓</b> Full Pro access during your trial</li>
-          <li><b>✓</b> Then $1.99/month, locked for life</li>
+          <li><b>✓</b> Then $4.99/month, locked for life</li>
           <li><b>✓</b> Founding Member benefits</li>
         </ul>
       </div>
-      <div class="fg-fine" style="margin-bottom:12px;">3 days free, then $1.99/month. Cancel anytime before your trial ends to avoid being charged. A card is required to start your trial.</div>
+      <div class="fg-fine" style="margin-bottom:12px;">3 days free, then $4.99/month. Cancel anytime before your trial ends to avoid being charged. A card is required to start your trial.</div>
       <button type="button" class="fg-btn fg-btn-gold" data-fg="confirm">START 3-DAY FREE TRIAL</button>
       <button type="button" class="fg-btn fg-btn-ghost" data-fg="back">Go Back</button>
     `;

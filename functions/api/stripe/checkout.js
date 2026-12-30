@@ -27,8 +27,14 @@ export async function onRequest(context) {
 // duplicated rather than imported so this file has zero cross-file
 // dependency risk for billing-critical code. Keep all three in sync.
 const FOUNDING_ACTIVE_OVERRIDE = true;
-const FOUNDING_CAP    = 500;
-const FOUNDING_CUTOFF = '2026-12-01T23:59:59Z';
+const FOUNDING_CAP    = 300;
+const FOUNDING_CUTOFF = null; // no end date: limited by spots only. Set an ISO string to add one.
+
+// $4.99/mo Founding price (2026-12-30). Price IDs are not secret, so this is
+// pinned here: the price charged ships in the same deploy as the page copy.
+// It deliberately replaces env.STRIPE_PRICE_FOUNDING, which held the $1.99
+// price (price_1TtHxPIpxBaK009pUQMs97zA), kept only for existing founders.
+const FOUNDING_PRICE_ID = 'price_1UsPTwIpxBaK009p3gOkMMdp';
 
 // Returns { active, reason } instead of a bare boolean so the caller can show
 // the specific "spots are full" copy the cap case needs, rather than a single
@@ -52,7 +58,7 @@ async function isFoundingOfferActive(serviceKey) {
   }
   if (!FOUNDING_ACTIVE_OVERRIDE) return { active: false, reason: 'killed' };
   if ((FOUNDING_CAP - claimed) <= 0) return { active: false, reason: 'cap' };
-  if (Date.now() >= new Date(FOUNDING_CUTOFF).getTime()) return { active: false, reason: 'cutoff' };
+  if (FOUNDING_CUTOFF && Date.now() >= new Date(FOUNDING_CUTOFF).getTime()) return { active: false, reason: 'cutoff' };
   return { active: true, reason: null };
 }
 
@@ -134,7 +140,7 @@ async function handleCheckout(env, request) {
 
   // Re-check eligibility server-side — never trust the client's claim that
   // the offer is still active. A cached page or a direct API call after
-  // the 500th spot (or past the cutoff date) must not still get $1.99/mo.
+  // the 300th spot (or past the cutoff date) must not still get $4.99/mo.
   if (isFounding) {
     if (!env.SUPABASE_SERVICE_ROLE_KEY) {
       return json({ error: 'Founding Member offer is not available right now.' }, 400);
@@ -142,7 +148,7 @@ async function handleCheckout(env, request) {
     const { active: stillActive, reason } = await isFoundingOfferActive(env.SUPABASE_SERVICE_ROLE_KEY);
     if (!stillActive) {
       const message = reason === 'cap'
-        ? 'Founding Member spots are full. The first 500 Founders have already claimed the $1.99 lifetime Founder rate.'
+        ? 'Founding Member spots are full. The first 300 Founders have already claimed the $4.99 lifetime Founder rate.'
         : 'The Founding Member offer has ended.';
       return json({ error: message }, 400);
     }
@@ -151,7 +157,7 @@ async function handleCheckout(env, request) {
   const PRICES = {
     pro_monthly:            env.STRIPE_PRICE_PRO_MONTHLY,
     pro_annual:             env.STRIPE_PRICE_PRO_ANNUAL,
-    founding_member_monthly: env.STRIPE_PRICE_FOUNDING,
+    founding_member_monthly: FOUNDING_PRICE_ID,
   };
 
   const priceId = PRICES[`${tier}_${billing}`];
@@ -164,10 +170,10 @@ async function handleCheckout(env, request) {
   // — Pro checkout stays trial-less regardless of what's sent (isFounding
   // gates that below). There are now two distinct ways to become a Founding
   // Member, both hitting this same tier: the Founding Member card charges
-  // $1.99 immediately (trial:false — the pricing.html/index.html CTA still
+  // $4.99 immediately (trial:false — the pricing.html/index.html CTA still
   // hardcodes this), and the Free card's "Start 3-Day Free Trial" button
   // sends trial:true. Trusting the client's `trial` flag here is safe
-  // (unlike the 2026-08 bug that removed this) because the 500-cap is
+  // (unlike the 2026-08 bug that removed this) because the 300-cap is
   // enforced atomically in webhook.js regardless of trial choice — a
   // trial claims its Founder slot at conversion, a non-trial claims it
   // immediately, but neither can ever bypass the cap.
@@ -194,7 +200,7 @@ async function handleCheckout(env, request) {
   });
 
   // Card is required upfront (not deferred) so Stripe can auto-charge the
-  // $1.99 the moment the trial ends without a second checkout step — the
+  // $4.99 the moment the trial ends without a second checkout step — the
   // Founder slot itself is NOT claimed here (see webhook.js's
   // invoice.payment_succeeded handler); this only affects billing.
   if (isTrialSession) {

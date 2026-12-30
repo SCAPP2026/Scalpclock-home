@@ -52,7 +52,7 @@ const realFetch = global.fetch;
 // ── 3. Admin user: real flagging logic against mocked Stripe + founding_members data ──
 {
   const FOUNDING_LAUNCH_MS = new Date('2026-07-14T00:00:00Z').getTime();
-  const CUTOFF_MS = new Date('2026-09-30T23:59:59Z').getTime();
+  const CUTOFF_MS = new Date('2026-12-01T23:59:59Z').getTime();
 
   // Three founding_members rows, claimed at increasing timestamps.
   const founders = [
@@ -63,7 +63,7 @@ const realFetch = global.fetch;
 
   // Four Pro subscriptions:
   //  subA: created BEFORE Founding launched -> never flagged (offer didn't exist yet)
-  //  subB: created AFTER launch, before cutoff, well under the 500 cap -> FLAGGED
+  //  subB: created AFTER launch, before cutoff, well under the 300 cap -> FLAGGED
   //  subC: created AFTER the cutoff date -> never flagged (offer had ended)
   //  subD: created after launch but with claimedAtSignup >= cap (simulated via a tiny fake cap scenario is hard without editing the module's constant, so instead we verify subB directly and rely on unit coverage of the cap logic already tested in stripe-checkout.test.mjs's founding-checkout-at-cap case for the shared cap constant)
   const subA = { id: 'sub_A', created: Math.floor((FOUNDING_LAUNCH_MS - 5 * 86400000) / 1000), customer: { id: 'cus_A', email: 'a@example.com' }, status: 'active', items: { data: [{ price: { id: 'price_PRO_MONTHLY', unit_amount: 999 } }] }, metadata: { source: 'pricing_page' } };
@@ -98,7 +98,7 @@ const realFetch = global.fetch;
 
   assert(rowA.founderAvailableAtSignup === false, `pre-launch Pro signup is NOT flagged (Founding did not exist yet) (got ${rowA.founderAvailableAtSignup})`);
   assert(rowB.founderAvailableAtSignup === true, `Pro signup during an active Founding window with spots open IS flagged (got ${rowB.founderAvailableAtSignup})`);
-  assert(rowB.founderSpotsRemainingAtSignup === 500 - 3, `spots-remaining is computed from the REAL founding_members count as of that date, not fabricated (got ${rowB.founderSpotsRemainingAtSignup}, expected ${500 - 3})`);
+  assert(rowB.founderSpotsRemainingAtSignup === 300 - 3, `spots-remaining is computed from the REAL founding_members count as of that date, not fabricated (got ${rowB.founderSpotsRemainingAtSignup}, expected ${300 - 3})`);
   assert(rowC.founderAvailableAtSignup === false, `post-cutoff Pro signup is NOT flagged (offer had ended) (got ${rowC.founderAvailableAtSignup})`);
 
   assert(rowA.email === 'a@example.com' && rowB.email === 'b@example.com', 'customer emails are pulled from the expanded Stripe customer object');

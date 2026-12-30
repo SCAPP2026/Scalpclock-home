@@ -23,7 +23,7 @@ function assert(condition, label) {
   else { console.error(`  ✗ FAIL: ${label}`); failed++; }
 }
 
-let mockFoundingStatus = { active: true, remaining: 37, cap: 500 };
+let mockFoundingStatus = { active: true, remaining: 37, cap: 300 };
 let mockSessionUser = null; // null = logged out; {id, app_metadata} = logged in
 
 const server = http.createServer(async (req, res) => {
@@ -115,7 +115,7 @@ try {
 
   // ── Test 1: anonymous visitor, Founding active -> real banner with real spots number ──
   mockSessionUser = null;
-  mockFoundingStatus = { active: true, remaining: 37, cap: 500 };
+  mockFoundingStatus = { active: true, remaining: 37, cap: 300 };
   await navigate();
   const t1 = await evalJS(client, `
     (async () => {
@@ -125,7 +125,7 @@ try {
   `);
   assert(t1.hasBtn, 'anon visitor + active Founding -> banner renders with a CTA');
   assert(/37/.test(t1.html), 'banner shows the REAL mocked spots-remaining number, not a fabricated one');
-  assert(/1\.99/.test(t1.html), 'banner mentions $1.99');
+  assert(/4\.99/.test(t1.html), 'banner mentions $4.99');
 
   // ── Test 2: active Founding Member -> "already locked in" badge, no CTA ──
   mockSessionUser = { id: 'u1', app_metadata: { plan: 'pro', founding_member: true } };
@@ -152,7 +152,7 @@ try {
 
   // ── Test 4: Founding sold out -> nothing rendered, even for a free user ──
   mockSessionUser = { id: 'u3', app_metadata: { plan: 'free' } };
-  mockFoundingStatus = { active: false, remaining: 0, cap: 500 };
+  mockFoundingStatus = { active: false, remaining: 0, cap: 300 };
   await navigate();
   const t4 = await evalJS(client, `
     (async () => {
@@ -164,7 +164,7 @@ try {
 
   // ── Test 5: sticky bar shows only for logged-out visitors, is dismissible ──
   mockSessionUser = null;
-  mockFoundingStatus = { active: true, remaining: 20, cap: 500 };
+  mockFoundingStatus = { active: true, remaining: 20, cap: 300 };
   await navigate();
   const t5 = await evalJS(client, `
     (async () => {

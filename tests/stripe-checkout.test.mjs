@@ -25,7 +25,7 @@ const ENV = {
   SUPABASE_SERVICE_ROLE_KEY: 'fake-service-key',
   STRIPE_PRICE_PRO_MONTHLY: 'price_PRO_MONTHLY_REAL',
   STRIPE_PRICE_PRO_ANNUAL: 'price_PRO_ANNUAL_REAL',
-  STRIPE_PRICE_FOUNDING: 'price_FOUNDING_REAL',
+  STRIPE_PRICE_FOUNDING: 'price_OLD_199_MUST_NOT_BE_USED',
 };
 
 function req(body) {
@@ -108,7 +108,7 @@ const realFetch = global.fetch;
   assert(res.status === 200, `founding checkout succeeds when active (got ${res.status})`);
   const sentParams = stripeCapture[0];
   global.fetch = realFetch;
-  assert(sentParams.get('line_items[0][price]') === ENV.STRIPE_PRICE_FOUNDING, `uses the real Founding price ID (got ${sentParams.get('line_items[0][price]')})`);
+  assert(sentParams.get('line_items[0][price]') === 'price_1UsPTwIpxBaK009p3gOkMMdp', `uses the real Founding price ID (got ${sentParams.get('line_items[0][price]')})`);
   assert(sentParams.get('subscription_data[trial_period_days]') === '3', 'Founding trial:true gets the 3-day trial');
   assert(sentParams.get('metadata[trial]') === '1', 'metadata[trial] is 1 for a Founding trial checkout');
 }
@@ -127,7 +127,7 @@ const realFetch = global.fetch;
 // ── 5. Founding Member checkout is REFUSED server-side when spots are full, even if client believes it's available ──
 {
   const stripeCapture = [];
-  global.fetch = mockFetch({ stripeCapture, foundingClaimed: 500 }); // at cap
+  global.fetch = mockFetch({ stripeCapture, foundingClaimed: 300 }); // at cap
   const res = await onRequest({ env: ENV, request: req({ tier: 'founding_member', billing: 'monthly', userId: 'u3' }) });
   const data = await res.json();
   global.fetch = realFetch;

@@ -1,7 +1,7 @@
 // Phase 13 of the pricing/checkout hardening work: a read-only admin report
 // identifying customers who purchased the Pro plan (whatever
 // STRIPE_PRICE_PRO_MONTHLY/ANNUAL currently point to — $19.99/mo as of
-// 2026-09-21, previously $9.99/mo) at a time when the $1.99 Founding
+// 2026-09-21, previously $9.99/mo) at a time when the Founding
 // Member offer was genuinely available — so the business
 // owner can review and decide whether to reach out. This endpoint NEVER
 // modifies a subscription or downgrades/upgrades anyone; it only surfaces
@@ -17,8 +17,11 @@ const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFz
 
 // Same constants as checkout.js / founding-status.js — duplicated for the
 // same billing-critical isolation reason. Keep all in sync.
-const FOUNDING_CAP    = 500;
-const FOUNDING_CUTOFF = '2026-12-01T23:59:59Z';
+const FOUNDING_CAP    = 300;
+// The original offer ended 2026-12-01; it reopened 2026-12-30 at $4.99 with
+// no end date. Pro signups in the gap had no Founder option.
+const FOUNDING_CUTOFF   = '2026-12-01T23:59:59Z';
+const FOUNDING_RELAUNCH = '2026-12-30T00:00:00Z';
 // Founding Member offer's actual launch — before this date, "Founder was
 // available" is meaningless (the offer didn't exist yet), so those Pro
 // purchases are never flagged as a possible accidental Pro-instead-of-
@@ -55,8 +58,9 @@ export async function onRequest(context) {
       const createdSec = sub.created;
       const claimedAtSignup = foundersClaimedAsOf(createdSec);
       const launched = createdSec * 1000 >= new Date(FOUNDING_LAUNCH).getTime();
-      const beforeCutoff = createdSec * 1000 < new Date(FOUNDING_CUTOFF).getTime();
-      const founderAvailableAtSignup = launched && beforeCutoff && claimedAtSignup < FOUNDING_CAP;
+      const offerOpen = createdSec * 1000 < new Date(FOUNDING_CUTOFF).getTime()
+        || createdSec * 1000 >= new Date(FOUNDING_RELAUNCH).getTime();
+      const founderAvailableAtSignup = launched && offerOpen && claimedAtSignup < FOUNDING_CAP;
 
       return {
         customerId:       sub.customer?.id || sub.customer,
@@ -67,7 +71,7 @@ export async function onRequest(context) {
         actualStripePriceAmount: sub.items?.data?.[0]?.price?.unit_amount != null
           ? (sub.items.data[0].price.unit_amount / 100).toFixed(2) : null,
         founderAvailableAtSignup,
-        founderSpotsRemainingAtSignup: launched && beforeCutoff ? Math.max(0, FOUNDING_CAP - claimedAtSignup) : null,
+        founderSpotsRemainingAtSignup: launched && offerOpen ? Math.max(0, FOUNDING_CAP - claimedAtSignup) : null,
         // Only present for checkouts created after the metadata[source]
         // field was added (see checkout.js) — older subscriptions predate
         // it and honestly show "unknown" rather than a guessed value.

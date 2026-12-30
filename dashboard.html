@@ -676,7 +676,7 @@ body.drawer-open{overflow:hidden}
        see webhook.js's invoice.payment_succeeded), this stays hidden; a one-line
        note in the trial badge area explains why. -->
   <div id="foundingRow" style="display:none;background:var(--panel);border:1px solid rgba(245,166,35,.35);border-radius:var(--r-card,12px);padding:18px 20px;margin-bottom:18px;">
-    <div style="font-family:var(--disp);font-weight:700;font-size:1rem;color:#f5a623;margin-bottom:2px;">🔥 Founding Member · $1.99/month</div>
+    <div style="font-family:var(--disp);font-weight:700;font-size:1rem;color:#f5a623;margin-bottom:2px;">🔥 Founding Member<span id="dashFounderRate"></span></div>
     <div style="font-size:.82rem;color:var(--t65);margin-bottom:12px;">Founder Rewards</div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px;">
       <span style="font-size:.78rem;color:var(--t65);min-width:100px;">Referral Link</span>
@@ -1100,13 +1100,15 @@ async function checkSubscription(isRetry = false) {
 // lookup referrals.html/founders.html already do. Only ever called once
 // app_metadata.founding_member is confirmed true (see checkSubscription),
 // which under the deferred-claim design only happens after the Founding
-// Member trial's first real $1.99 charge, never during the trial itself.
+// Member trial's first real $4.99 charge, never during the trial itself.
 let _founderRewardsLoaded = false;
 async function loadFounderRewards(userId) {
   if (_founderRewardsLoaded) return;
   try {
-    const { data: founder } = await sb.from('founding_members').select('referral_code').eq('user_id', userId).single();
+    const { data: founder } = await sb.from('founding_members').select('founder_number, referral_code').eq('user_id', userId).single();
     if (!founder || !founder.referral_code) return;
+    // Founders #1-13 joined at $1.99/mo and keep that rate for life; $4.99 from #14 on.
+    document.getElementById('dashFounderRate').textContent = ` · ${founder.founder_number <= 13 ? '$1.99' : '$4.99'}/month`;
     document.getElementById('dashRefLink').textContent = location.origin + '/r/' + founder.referral_code;
     document.getElementById('dashRefCode').textContent = founder.referral_code;
     _founderRewardsLoaded = true;

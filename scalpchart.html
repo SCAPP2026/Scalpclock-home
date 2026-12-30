@@ -4239,17 +4239,17 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
       ? `<a href="/login?from=/scalpchart" style="display:block;background:#16d97e;color:#04150d;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1rem;padding:13px 24px;border-radius:11px;text-decoration:none;margin-bottom:10px;">Sign Up Free to Preview</a>
         <a href="/pricing" style="display:block;color:rgba(22,217,126,.7);font-size:.85rem;padding:8px;">See Pro plans →</a>`
       : founderActive
-      ? `<a href="/pricing#foundingCard" style="display:block;background:#f5a623;color:#1a0d00;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1rem;padding:13px 24px;border-radius:11px;text-decoration:none;margin-bottom:10px;box-shadow:0 0 24px rgba(245,166,35,.3);">🔥 CLAIM MY $1.99 FOUNDER PRICE</a>
+      ? `<a href="/pricing#foundingCard" style="display:block;background:#f5a623;color:#1a0d00;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1rem;padding:13px 24px;border-radius:11px;text-decoration:none;margin-bottom:10px;box-shadow:0 0 24px rgba(245,166,35,.3);">🔥 CLAIM MY $4.99 FOUNDER PRICE</a>
         <a href="/dashboard" style="display:block;color:rgba(22,217,126,.7);font-size:.85rem;padding:8px;">← Back to Dashboard</a>`
       : `<a href="/pricing" style="display:block;background:#16d97e;color:#04150d;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1rem;padding:13px 24px;border-radius:11px;text-decoration:none;margin-bottom:10px;">Upgrade to Pro — $19.99/mo</a>
         <a href="/dashboard" style="display:block;color:rgba(22,217,126,.7);font-size:.85rem;padding:8px;">← Back to Dashboard</a>`;
 
     const heading = founderActive && plan !== 'anon' ? 'Unlock This With Founding Member Access' : 'ScalpCharts is a Pro Feature';
     const body = founderActive && plan !== 'anon'
-      ? 'You just found one of ScalpClock\'s premium tools. Founding Members get full access — real-time charts, AI Trade Coach, pattern detection, and Chart Replay included — for <strong style="color:#f5a623">$1.99/month, locked for life</strong>.'
+      ? 'You just found one of ScalpClock\'s premium tools. Founding Members get full access — real-time charts, AI Trade Coach, pattern detection, and Chart Replay included — for <strong style="color:#f5a623">$4.99/month, locked for life</strong>.'
       : 'Real-time candlestick charts, AI Trade Coach, pattern detection, and Chart Replay are included in your Pro plan.';
     const footNote = founderActive && plan !== 'anon'
-      ? `<div style="color:rgba(238,243,240,.4);font-size:.72rem;margin-top:14px;">Founding Member availability is limited to the first 500 members.</div>`
+      ? `<div style="color:rgba(238,243,240,.4);font-size:.72rem;margin-top:14px;">Founding Member availability is limited to the first 300 members.</div>`
       : '';
 
     // Anonymous/free visitors still get the real chart rendered underneath

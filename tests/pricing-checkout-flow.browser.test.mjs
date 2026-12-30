@@ -125,7 +125,7 @@ try {
         body: Buffer.from(fakeJs).toString('base64'),
       });
     } else if (/founding-status/.test(request.url)) {
-      const body = JSON.stringify({ active: true, remaining: 7, cap: 500, cutoff: '2026-09-30T23:59:59Z', referralProgramEnabled: true, currentReferralRate: 1.0 });
+      const body = JSON.stringify({ active: true, remaining: 7, cap: 300, cutoff: null, referralProgramEnabled: true, currentReferralRate: 1.0 });
       await client.send('Fetch.fulfillRequest', {
         requestId, responseCode: 200,
         responseHeaders: [{ name: 'Content-Type', value: 'application/json' }],
@@ -204,7 +204,7 @@ try {
     })()
   `);
   assert(flowB.confirmShown, 'Test B: clicking the real Founding CTA shows the Founding confirmation modal directly (no intercept)');
-  assert(/1\.99/.test(flowB.confirmText) && /No free trial/i.test(flowB.confirmText), 'Test B: Founding confirmation shows $1.99 and "No free trial"');
+  assert(/4\.99/.test(flowB.confirmText) && /No free trial/i.test(flowB.confirmText), 'Test B: Founding confirmation shows $4.99 and "No free trial"');
   const foundingCall = checkoutCalls.find(c => c.tier === 'founding_member');
   assert(!!foundingCall, `Test B: /api/stripe/checkout was called with tier=founding_member (calls: ${JSON.stringify(checkoutCalls)})`);
   assert(foundingCall && foundingCall.trial === false, 'Test B: checkout body explicitly sets trial=false for Founding');
@@ -223,8 +223,8 @@ try {
       return { foundingConfirmShown, text };
     })()
   `);
-  assert(flowC.foundingConfirmShown, 'Test C: choosing "Claim $1.99 Founding Member" from the intercept leads to the Founding confirmation (not straight to Stripe)');
-  assert(/1\.99/.test(flowC.text), 'Test C: that confirmation is genuinely the Founding one ($1.99), not the Pro one');
+  assert(flowC.foundingConfirmShown, 'Test C: choosing "Claim $4.99 Founding Member" from the intercept leads to the Founding confirmation (not straight to Stripe)');
+  assert(/4\.99/.test(flowC.text), 'Test C: that confirmation is genuinely the Founding one ($4.99), not the Pro one');
 
 } finally {
   if (client) client.close();

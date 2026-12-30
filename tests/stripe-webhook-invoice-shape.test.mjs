@@ -48,7 +48,7 @@ function installFetchMock() {
     if (url.includes('/rpc/claim_founding_member')) return json({ founder_number: 13 });
     if (url.includes('/rest/v1/referrals?referred_user_id') && (opts.method || 'GET') === 'GET') return json([{ referrer_id: 'ref-1' }]);
     if (url.includes('/rest/v1/referral_program_settings')) {
-      return json([{ referral_program_enabled: true, founding_member_limit: 500, commission_rate_pre_cap: 1.0, commission_rate_post_cap: 6.99 }]);
+      return json([{ referral_program_enabled: true, founding_member_limit: 300, commission_rate_pre_cap: 1.0, commission_rate_post_cap: 6.99 }]);
     }
     if (url.includes('/rest/v1/founding_members?select=id')) return json([], 200, { 'content-range': '0-0/10' });
     if (url.includes('/rest/v1/referral_commissions')) return json([{ id: 1 }], 201);
