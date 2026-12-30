@@ -225,7 +225,7 @@ body.drawer-open{overflow:hidden}
   <div id="gateView" style="display:none;">
     <div class="gate-card">
       <h2>Founding Members Only</h2>
-      <p>Referral commissions are an exclusive benefit for ScalpClock's first 500 Founding Members. Once all spots are claimed, this opportunity closes.</p>
+      <p>Referral commissions are an exclusive benefit for ScalpClock's first 300 Founding Members. Once all spots are claimed, this opportunity closes.</p>
       <a class="gate-btn" href="/founders">See Founding Member Details →</a>
     </div>
   </div>
@@ -340,7 +340,7 @@ async function init() {
   document.getElementById('founderView').style.display = 'block';
   const plan = session.user.app_metadata?.plan;
   document.getElementById('statMembership').textContent =
-    '$1.99/mo · ' + (plan === 'pro' ? 'ACTIVE' : plan === 'expired' ? 'EXPIRED' : plan === 'trial' ? 'TRIAL' : (plan || '—').toUpperCase());
+    (plan === 'pro' ? 'ACTIVE' : plan === 'expired' ? 'EXPIRED' : plan === 'trial' ? 'TRIAL' : (plan || '—').toUpperCase());
   await loadDashboard();
   await loadNotifications();
   loadPayoutMethod();
@@ -386,6 +386,9 @@ async function loadDashboard() {
 
     if (founder) {
       document.getElementById('statFounderNum').textContent = '#' + founder.founder_number;
+      // Founders #1-13 joined at $1.99/mo and keep that rate for life; $4.99 from #14 on.
+      const memEl = document.getElementById('statMembership');
+      if (!memEl.textContent.includes('/mo')) memEl.textContent = (founder.founder_number <= 13 ? '$1.99' : '$4.99') + '/mo · ' + memEl.textContent;
       document.getElementById('refCode').textContent = founder.referral_code;
       const link = location.origin + '/r/' + founder.referral_code;
       document.getElementById('refLink').textContent = link;
@@ -407,10 +410,10 @@ async function loadDashboard() {
     if (rateRes && rateRes.currentReferralRate != null) {
       const rate = Number(rateRes.currentReferralRate);
       document.getElementById('statMonthly').textContent = '$' + (activeReferrals * rate).toFixed(2);
-      const capFilled = (rateRes.claimed || 0) >= (rateRes.cap || 500);
+      const capFilled = (rateRes.claimed || 0) >= (rateRes.cap || 300);
       rateBanner.textContent = capFilled
         ? `🎉 All Founding spots are claimed — you're earning $${rate.toFixed(2)}/mo per active referral.`
-        : `Current rate: $${rate.toFixed(2)}/mo per active referral. Once all ${rateRes.cap || 500} Founding spots fill, this rises to $6.99/mo automatically.`;
+        : `Current rate: $${rate.toFixed(2)}/mo per active referral. Once all ${rateRes.cap || 300} Founding spots fill, this rises to $6.99/mo automatically.`;
     } else {
       document.getElementById('statMonthly').textContent = '$' + (activeReferrals * 1).toFixed(2);
       rateBanner.textContent = 'Commission rate unavailable right now — showing an estimate.';

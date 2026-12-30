@@ -1,6 +1,6 @@
-// Public status for the Founding Member promotion — how many of the 500
-// spots are claimed, and whether the offer is still active (both the cap
-// and the 2026-12-01 cutoff). Used by the homepage banner, pricing page,
+// Public status for the Founding Member promotion — how many of the 300
+// spots are claimed, and whether the offer is still active (the cap,
+// plus an optional end date). Used by the homepage banner, pricing page,
 // and countdown section. Also the same eligibility check checkout.js
 // re-runs server-side before honoring the discounted price, so this file
 // exports the shared logic rather than duplicating it.
@@ -12,8 +12,8 @@ const SUPABASE_URL = 'https://fnuqxiflqqejjttxymbz.supabase.co';
 // (checkout.js re-declares this same constant — see the comment there
 // for why it's duplicated rather than imported.)
 const ACTIVE_OVERRIDE = true;
-const CAP = 500;
-const CUTOFF = '2026-12-01T23:59:59Z';
+const CAP = 300;
+const CUTOFF = null; // no end date: limited by spots only. Set an ISO string to add one.
 
 export async function getFoundingStatus(serviceKey) {
   let claimed = 0;
@@ -32,14 +32,14 @@ export async function getFoundingStatus(serviceKey) {
     console.error('founding-status count failed:', e.message);
   }
   const remaining = Math.max(0, CAP - claimed);
-  const active    = ACTIVE_OVERRIDE && remaining > 0 && Date.now() < new Date(CUTOFF).getTime();
+  const active    = ACTIVE_OVERRIDE && remaining > 0 && (!CUTOFF || Date.now() < new Date(CUTOFF).getTime());
 
   // Referral program's current commission rate — read fresh from
   // referral_program_settings (not hardcoded) so the referral dashboard
   // shows the real rate rather than a duplicated client-side constant. This
   // is a separate config source from CAP above on purpose: CAP gates the
   // founding-tier *pricing* promotion, founding_member_limit gates the
-  // referral *commission* rate — they default to the same 500 today, but
+  // referral *commission* rate — they default to the same 300 today, but
   // are independently adjustable.
   let currentReferralRate = null, referralProgramEnabled = false;
   try {

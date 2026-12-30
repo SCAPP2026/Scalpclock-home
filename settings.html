@@ -391,7 +391,8 @@ async function checkAccountStatus(isRetry = false) {
         sb.from('founding_members').select('founder_number').eq('user_id', session.user.id).maybeSingle()
           .then(({ data }) => {
             if (data?.founder_number) {
-              document.getElementById('founderNumVal').textContent = `$1.99/mo · Founder #${data.founder_number} of 500`;
+              // Founders #1-13 joined at $1.99/mo and keep that rate for life; $4.99 from #14 on.
+              document.getElementById('founderNumVal').textContent = `${data.founder_number <= 13 ? '$1.99' : '$4.99'}/mo · Founder #${data.founder_number} of 300`;
               founderNumRow.style.display = '';
             }
           }).catch(() => {});

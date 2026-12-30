@@ -26,7 +26,7 @@ function assert(condition, label) {
 }
 
 // ── Tiny static server + mocked /api/founding-status ────────────────────
-let mockStatus = { active: true, remaining: 42, cap: 500, cutoff: '2026-09-30T23:59:59Z' };
+let mockStatus = { active: true, remaining: 42, cap: 300, cutoff: null };
 const server = http.createServer(async (req, res) => {
   if (req.url.startsWith('/api/founding-status')) {
     res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -129,7 +129,7 @@ try {
   }
 
   // ── Test 1: Founding active -> intercept modal shows, structure correct ──
-  mockStatus = { active: true, remaining: 42, cap: 500, cutoff: '2026-09-30T23:59:59Z' };
+  mockStatus = { active: true, remaining: 42, cap: 300, cutoff: null };
   await navigate(`http://127.0.0.1:${PORT}/`);
   await new Promise(r => setTimeout(r, 200));
 
@@ -150,7 +150,7 @@ try {
   `);
   assert(startResult.hasOverlay, 'intercept modal renders when Founding is active');
   assert(startResult.hasFoundingBtn && startResult.hasProBtn, 'both Founding and Pro buttons present');
-  assert(/1\.99/.test(startResult.headline || ''), `headline mentions $1.99 (got "${startResult.headline}")`);
+  assert(/4\.99/.test(startResult.headline || ''), `headline mentions $4.99 (got "${startResult.headline}")`);
   assert(startResult.mentionsSpots, 'modal shows the REAL remaining-spots number from the mocked API, not a fabricated one');
 
   // Click "Continue with $9.99 Pro" and confirm the promise resolves correctly.
@@ -177,7 +177,7 @@ try {
       return window.__result2;
     })()
   `);
-  assert(foundingClickResult?.action === 'go_founding', `clicking "Claim $1.99 Founding Member" resolves action=go_founding (got ${JSON.stringify(foundingClickResult)})`);
+  assert(foundingClickResult?.action === 'go_founding', `clicking "Claim $4.99 Founding Member" resolves action=go_founding (got ${JSON.stringify(foundingClickResult)})`);
 
   // ── Test 3: ESC key cancels ──────────────────────────────────────────────
   await navigate(`http://127.0.0.1:${PORT}/`);
@@ -211,7 +211,7 @@ try {
   assert(outsideClickResult?.action === 'cancelled', `clicking the backdrop resolves action=cancelled (got ${JSON.stringify(outsideClickResult)})`);
 
   // ── Test 5: Founding NOT active -> intercept resolves immediately, no modal ──
-  mockStatus = { active: false, remaining: 0, cap: 500 };
+  mockStatus = { active: false, remaining: 0, cap: 300 };
   await navigate(`http://127.0.0.1:${PORT}/`);
   await new Promise(r => setTimeout(r, 200));
   const soldOutResult = await evalJS(client, `
@@ -224,7 +224,7 @@ try {
   assert(!soldOutResult.overlayShown, 'no intercept modal is ever shown when Founding is not active (Phase 10 requirement)');
 
   // ── Test 6: confirmPro() and confirmFounding() render + resolve ─────────
-  mockStatus = { active: true, remaining: 10, cap: 500 };
+  mockStatus = { active: true, remaining: 10, cap: 300 };
   await navigate(`http://127.0.0.1:${PORT}/`);
   await new Promise(r => setTimeout(r, 200));
   const confirmProResult = await evalJS(client, `
@@ -256,7 +256,7 @@ try {
       return { text, resolved: window.__cf };
     })()
   `);
-  assert(/1\.99/.test(confirmFoundingResult.text) && /No free trial/i.test(confirmFoundingResult.text), 'confirmFounding() modal shows $1.99 and "No free trial"');
+  assert(/4\.99/.test(confirmFoundingResult.text) && /No free trial/i.test(confirmFoundingResult.text), 'confirmFounding() modal shows $4.99 and "No free trial"');
   assert(confirmFoundingResult.resolved === false, `confirmFounding() "Go Back" resolves false (got ${confirmFoundingResult.resolved})`);
 
 } finally {

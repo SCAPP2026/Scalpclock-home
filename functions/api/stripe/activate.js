@@ -72,7 +72,7 @@ export async function onRequest(context) {
 
     const appMeta = { ...existing, plan: hadTrial ? 'trial' : 'pro', stripe_sub_id: session.subscription || null, plan_expired_reason: null };
     // Founder status/number is assigned exclusively by the webhook's atomic
-    // claim_founding_member() call (race-safe against the 500 cap) — this
+    // claim_founding_member() call (race-safe against the 300 cap) — this
     // endpoint must never set founding_member itself, or a user could load
     // /success before the webhook lands and get marked a Founder without an
     // actual founding_members row (or one claimed past the cap).

@@ -322,7 +322,7 @@ table.compare td.founding-col{background:rgba(245,166,35,.05);}
     {
       "@type": "Offer",
       "name": "Founding Member",
-      "price": "1.99",
+      "price": "4.99",
       "priceCurrency": "USD",
       "availability": "https://schema.org/LimitedAvailability",
       "url": "https://scalpclock.com/pricing"
@@ -339,11 +339,11 @@ table.compare td.founding-col{background:rgba(245,166,35,.05);}
 }</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://scalpclock.com/"}, {"@type": "ListItem", "position": 2, "name": "Pricing", "item": "https://scalpclock.com/pricing"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-  {"@type": "Question", "name": "What's included in the Free plan?", "acceptedAnswer": {"@type": "Answer", "text": "While Founding Member spots remain, the Free plan is a 3-day free trial of full Pro access, then $1.99/month unless you cancel first. If you'd rather just explore first with no card, you can create a free account instead. Once all 500 Founding spots are claimed, Free reverts to the plain no-card plan: the Learn Hub with daily lessons (2/day), market news, the economic calendar, a 5-stock watchlist, manual trade journaling, XP and leveling, and daily streak badges."}},
+  {"@type": "Question", "name": "What's included in the Free plan?", "acceptedAnswer": {"@type": "Answer", "text": "While Founding Member spots remain, the Free plan is a 3-day free trial of full Pro access, then $4.99/month unless you cancel first. If you'd rather just explore first with no card, you can create a free account instead. Once all 300 Founding spots are claimed, Free reverts to the plain no-card plan: the Learn Hub with daily lessons (2/day), market news, the economic calendar, a 5-stock watchlist, manual trade journaling, XP and leveling, and daily streak badges."}},
   {"@type": "Question", "name": "When am I charged for Pro?", "acceptedAnswer": {"@type": "Answer", "text": "Your card is charged immediately for the plan price you selected (monthly or annual), and your subscription continues automatically each billing period."}},
-  {"@type": "Question", "name": "What is a Founding Member?", "acceptedAnswer": {"@type": "Answer", "text": "Founding Member is a limited offer for the first 500 ScalpClock traders: full Pro access at $1.99/month, locked for life, plus a personal referral link and recurring referral commissions."}},
-  {"@type": "Question", "name": "How does the $1.99 Founding Member price work?", "acceptedAnswer": {"@type": "Answer", "text": "You're charged $1.99 today if you claim your Founding Member spot directly, or after a 3-day free trial if you start from the Free plan instead. Either way, as long as your subscription stays active, that price never increases, even after the 500 spots are gone and new subscribers pay full Pro price."}},
-  {"@type": "Question", "name": "Is there a free trial for Founding Members?", "acceptedAnswer": {"@type": "Answer", "text": "The Founding Member plan itself charges $1.99 immediately with no trial. If you'd like to try full Pro access free for 3 days first, start from the Free plan instead — it converts to the same $1.99/month Founding Member price automatically unless you cancel before the trial ends."}},
+  {"@type": "Question", "name": "What is a Founding Member?", "acceptedAnswer": {"@type": "Answer", "text": "Founding Member is a limited offer for the first 300 ScalpClock traders: full Pro access at $4.99/month, locked for life, plus a personal referral link and recurring referral commissions."}},
+  {"@type": "Question", "name": "How does the $4.99 Founding Member price work?", "acceptedAnswer": {"@type": "Answer", "text": "You're charged $4.99 today if you claim your Founding Member spot directly, or after a 3-day free trial if you start from the Free plan instead. Either way, as long as your subscription stays active, that price never increases, even after the 300 spots are gone and new subscribers pay full Pro price."}},
+  {"@type": "Question", "name": "Is there a free trial for Founding Members?", "acceptedAnswer": {"@type": "Answer", "text": "The Founding Member plan itself charges $4.99 immediately with no trial. If you'd like to try full Pro access free for 3 days first, start from the Free plan instead — it converts to the same $4.99/month Founding Member price automatically unless you cancel before the trial ends."}},
   {"@type": "Question", "name": "How does the referral program work?", "acceptedAnswer": {"@type": "Answer", "text": "Every Founding Member gets a personal referral link from their dashboard. When someone subscribes through it, the Founding Member earns a recurring monthly commission for as long as that referral stays subscribed, at the current rate shown in their referral dashboard."}},
   {"@type": "Question", "name": "Can I cancel my subscription?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. There's no lock-in on any plan — cancel from your account settings whenever you want and you'll keep access through the end of the period you already paid for."}},
   {"@type": "Question", "name": "Can I switch plans?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — you can switch between monthly and annual Pro billing from your account settings, and the change takes effect on your next billing cycle."}},
@@ -476,49 +476,49 @@ table.compare td.founding-col{background:rgba(245,166,35,.05);}
            tier (see startFreeTrialCheckout()). Falls back to the original
            plain $0/no-card Free plan (see showFreeCardFallback()) once
            /api/founding-status reports the offer inactive — a trial that
-           converts to $1.99 must not be offered past the 500-member cap. -->
+           converts to $4.99 must not be offered past the 300-member cap. -->
       <div class="plan-card free-card">
         <div class="plan-name">Free</div>
         <div class="plan-price" id="freePriceArea"><span class="amount" style="font-size:1.8rem;">3 Days Free</span></div>
-        <div id="freeSubPrice" style="text-align:center;font-size:.85rem;color:var(--t65);margin-top:-6px;margin-bottom:4px;">then $1.99/month</div>
-        <div class="plan-desc" id="freeDesc">Try full Pro access free for 3 days, then $1.99/month. Cancel anytime before your trial ends.</div>
+        <div id="freeSubPrice" style="text-align:center;font-size:.85rem;color:var(--t65);margin-top:-6px;margin-bottom:4px;">then $4.99/month</div>
+        <div class="plan-desc" id="freeDesc">Try full Pro access free for 3 days, then $4.99/month. Cancel anytime before your trial ends.</div>
         <hr class="plan-divider">
         <ul class="feature-list" id="freeFeatureList">
           <li><svg class="ic ic-yes" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 9 7 13 15 5"/></svg> Full Pro access during your trial</li>
-          <li><svg class="ic ic-yes" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 9 7 13 15 5"/></svg> Then $1.99/month, locked for life</li>
+          <li><svg class="ic ic-yes" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 9 7 13 15 5"/></svg> Then $4.99/month, locked for life</li>
           <li><svg class="ic ic-yes" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 9 7 13 15 5"/></svg> Founding Member badge &amp; referral link</li>
           <li><svg class="ic ic-yes" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 9 7 13 15 5"/></svg> Cancel anytime before your trial ends</li>
         </ul>
         <button type="button" class="plan-cta cta-free" id="freeTrialBtn" onclick="startFreeTrialCheckout()">START 3-DAY FREE TRIAL</button>
-        <p style="text-align:center;font-size:.75rem;color:var(--t55);margin-top:8px;" id="freeTrialFine">3 days free, then $1.99/month. Cancel anytime before your trial ends to avoid being charged. Card required to start.</p>
+        <p style="text-align:center;font-size:.75rem;color:var(--t55);margin-top:8px;" id="freeTrialFine">3 days free, then $4.99/month. Cancel anytime before your trial ends to avoid being charged. Card required to start.</p>
         <p style="text-align:center;font-size:.75rem;margin-top:4px;" id="freeExploreLink"><a href="/login?tab=signup" style="color:var(--t65);text-decoration:underline;" onclick="if(typeof gtag==='function')gtag('event','free_signup_click')">Just want to explore first? Create a free account →</a></p>
       </div>
 
       <!-- FOUNDING MEMBER (hidden until /api/founding-status confirms offer is active) -->
       <div class="plan-card founding-active" id="foundingCard" style="display:none" aria-label="Founding Member plan — primary offer">
         <div class="founding-badges">
-          <div class="plan-badge founding">🔥 FIRST 500</div>
+          <div class="plan-badge founding">🔥 FIRST 300</div>
           <div class="plan-badge bestvalue">BEST VALUE</div>
         </div>
         <div class="plan-name" style="margin-top:6px">Founding Member</div>
         <div class="plan-price">
-          <span class="amount">$1.99</span>
+          <span class="amount">$4.99</span>
           <span class="per">/month</span>
         </div>
         <div class="founding-lockprice">🏆 LOCKED FOR LIFE</div>
-        <div class="plan-desc" id="foundingLimitText">Get the full Pro experience at $1.99/month while Founding Member spots remain available.</div>
+        <div class="plan-desc" id="foundingLimitText">Get the full Pro experience at $4.99/month while Founding Member spots remain available.</div>
         <hr class="plan-divider">
         <ul class="founding-checks">
           <li><b>✓</b> All Pro features</li>
-          <li><b>✓</b> $1.99/month price lock</li>
+          <li><b>✓</b> $4.99/month price lock</li>
           <li><b>✓</b> Founding Member badge</li>
           <li><b>✓</b> Personal referral link</li>
           <li><b>✓</b> Referral dashboard</li>
           <li><b>✓</b> Recurring referral rewards</li>
           <li><b>✓</b> Full access immediately after payment</li>
         </ul>
-        <button type="button" class="plan-cta cta-founding" id="foundingBtn" onclick="startFoundingCheckout()">CLAIM MY $1.99 FOUNDER SPOT</button>
-        <p style="text-align:center;font-size:.75rem;color:var(--t55);margin-top:8px;">Charged $1.99 today. No free trial. Full Pro access begins after successful payment.</p>
+        <button type="button" class="plan-cta cta-founding" id="foundingBtn" onclick="startFoundingCheckout()">CLAIM MY $4.99 FOUNDER SPOT</button>
+        <p style="text-align:center;font-size:.75rem;color:var(--t55);margin-top:8px;">Charged $4.99 today. No free trial. Full Pro access begins after successful payment.</p>
         <p style="text-align:center;font-size:.75rem;margin-top:4px;"><a href="/founders" style="color:var(--gold);text-decoration:underline;" onclick="if(typeof gtag==='function')gtag('event','founders_link_click')">See referral program details →</a></p>
         <div class="waitlist-toast toast toast-pro" id="foundingToast"></div>
       </div>
@@ -526,7 +526,7 @@ table.compare td.founding-col{background:rgba(245,166,35,.05);}
       <!-- PRO — deliberately de-emphasized while the Founding Member
            campaign is active: this is the standard/after-promo plan, not
            the recommended purchase. See proSavingsAnchor for the live,
-           real (never fabricated) $1.99-vs-$19.99 comparison, shown only
+           real (never fabricated) $4.99-vs-$19.99 comparison, shown only
            while Founding is actually active. -->
       <div class="plan-card pro-card">
         <div class="plan-badge pro" id="proBadge" style="background:var(--panel);color:var(--t55);border:1px solid var(--line);">STANDARD PRO</div>
@@ -536,7 +536,7 @@ table.compare td.founding-col{background:rgba(245,166,35,.05);}
           <span class="per" id="proLabel">/month</span>
         </div>
         <div id="proSavingsAnchor" style="display:none;text-align:center;font-size:.78rem;color:var(--t55);margin-bottom:10px;">
-          Founding Members pay <strong style="color:var(--gold)">$1.99/month</strong> instead — <strong style="color:var(--gold)">save $18.00/month ($216.00/year)</strong>, locked for life.
+          Founding Members pay <strong style="color:var(--gold)">$4.99/month</strong> instead — <strong style="color:var(--gold)">save $15.00/month ($180.00/year)</strong>, locked for life.
         </div>
         <div class="plan-desc" id="proDesc">Standard pricing after the Founding Member promotion ends.</div>
         <hr class="plan-divider">
@@ -551,7 +551,7 @@ table.compare td.founding-col{background:rgba(245,166,35,.05);}
         </ul>
         <button type="button" class="plan-cta cta-pro" id="proBtn" onclick="startCheckout()">Upgrade to Pro — $19.99/mo</button>
         <p style="text-align:center;font-size:.75rem;color:var(--t55);margin-top:8px;">Billed monthly · Cancel anytime</p>
-        <p style="text-align:center;font-size:.72rem;color:var(--t55);margin-top:6px;" id="proNotFounderNote">Not the $1.99 Founding Member offer — <a href="#foundingCard" style="color:var(--gold);text-decoration:underline;" onclick="document.getElementById('foundingCard').scrollIntoView({behavior:'smooth',block:'center'});">that's available while Founder spots remain →</a></p>
+        <p style="text-align:center;font-size:.72rem;color:var(--t55);margin-top:6px;" id="proNotFounderNote">Not the $4.99 Founding Member offer — <a href="#foundingCard" style="color:var(--gold);text-decoration:underline;" onclick="document.getElementById('foundingCard').scrollIntoView({behavior:'smooth',block:'center'});">that's available while Founder spots remain →</a></p>
         <!-- PROMO CODE -->
         <div style="margin-top:12px;text-align:center;">
           <button onclick="togglePromo()" style="background:none;border:none;color:var(--t55);font-size:.78rem;cursor:pointer;text-decoration:underline;font-family:var(--body);">Have a promo code?</button>
@@ -577,7 +577,7 @@ table.compare td.founding-col{background:rgba(245,166,35,.05);}
 <div class="trust-row">
   <div class="trust-item"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 9 7 13 15 5"/></svg> Cancel anytime, no lock-in</div>
   <div class="trust-item"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 9 7 13 15 5"/></svg> Secure checkout via Stripe</div>
-  <div class="trust-item"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 9 7 13 15 5"/></svg> Founding Member: $1.99 today, no trial. Free plan: 3-day trial, then $1.99.</div>
+  <div class="trust-item"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 9 7 13 15 5"/></svg> Founding Member: $4.99 today, no trial. Free plan: 3-day trial, then $4.99.</div>
 </div>
 
 <!-- ============ SECTION 3: WHY FOUNDING MEMBER ============ -->
@@ -586,7 +586,7 @@ table.compare td.founding-col{background:rgba(245,166,35,.05);}
     <div class="sec-head">
       <div class="sec-eyebrow gold">Founding Member</div>
       <h2 class="sec-title">Don't Just Get Signals. Understand Why.</h2>
-      <p class="sec-sub">Learn the setup. Practice the setup. See it on the market. Analyze your decisions. Build better trading habits — the Founding Member offer gives you the complete ScalpClock experience for $1.99/month.</p>
+      <p class="sec-sub">Learn the setup. Practice the setup. See it on the market. Analyze your decisions. Build better trading habits — the Founding Member offer gives you the complete ScalpClock experience for $4.99/month.</p>
     </div>
     <div class="benefit-grid">
       <div class="benefit-card">
@@ -616,8 +616,8 @@ table.compare td.founding-col{background:rgba(245,166,35,.05);}
       </div>
       <div class="benefit-card">
         <div class="benefit-num">06</div>
-        <div class="benefit-title">Lock In $1.99</div>
-        <div class="benefit-body">Your Founding Member price stays $1.99/month for as long as your subscription stays active — even after everyone else pays $19.99.</div>
+        <div class="benefit-title">Lock In $4.99</div>
+        <div class="benefit-body">Your Founding Member price stays $4.99/month for as long as your subscription stays active — even after everyone else pays $19.99.</div>
       </div>
     </div>
   </div>
@@ -701,7 +701,7 @@ table.compare td.founding-col{background:rgba(245,166,35,.05);}
           <tr><td>Recurring referral rewards</td><td>—</td><td class="founding-col">Yes</td><td>—</td></tr>
 
           <tr class="cat-row"><td colspan="4">Price</td></tr>
-          <tr><td>Monthly price</td><td>$0</td><td class="founding-col"><strong style="color:var(--gold)">$1.99 for life</strong></td><td id="cmpProPrice">$19.99</td></tr>
+          <tr><td>Monthly price</td><td>$0</td><td class="founding-col"><strong style="color:var(--gold)">$4.99 for life</strong></td><td id="cmpProPrice">$19.99</td></tr>
         </tbody>
       </table>
     </div>
@@ -726,7 +726,7 @@ table.compare td.founding-col{background:rgba(245,166,35,.05);}
         <div class="recommend-tag gold">Best Value</div>
         <div class="recommend-title">Choose Founding Member</div>
         <p class="recommend-body">For traders who want full access while locking in the Founding Member price.</p>
-        <button type="button" class="recommend-cta gold" onclick="startFoundingCheckout()">CLAIM $1.99</button>
+        <button type="button" class="recommend-cta gold" onclick="startFoundingCheckout()">CLAIM $4.99</button>
       </div>
       <div class="recommend-card">
         <div class="recommend-tag">Ready for Full Access</div>
@@ -769,7 +769,7 @@ table.compare td.founding-col{background:rgba(245,166,35,.05);}
     </div>
     <details class="faq-item">
       <summary>What's included in the Free plan?</summary>
-      <div class="faq-a">While Founding Member spots remain, the Free plan is a 3-day free trial of full Pro access, then $1.99/month unless you cancel first. Just want to explore first with no card? You can create a free account instead. Once all 500 Founding spots are claimed, Free reverts to the plain no-card plan: the Learn Hub with daily lessons (2/day), market news, the economic calendar, a 5-stock watchlist, manual trade journaling, XP and leveling, and daily streak badges.</div>
+      <div class="faq-a">While Founding Member spots remain, the Free plan is a 3-day free trial of full Pro access, then $4.99/month unless you cancel first. Just want to explore first with no card? You can create a free account instead. Once all 300 Founding spots are claimed, Free reverts to the plain no-card plan: the Learn Hub with daily lessons (2/day), market news, the economic calendar, a 5-stock watchlist, manual trade journaling, XP and leveling, and daily streak badges.</div>
     </details>
     <details class="faq-item">
       <summary>When am I charged for Pro?</summary>
@@ -777,15 +777,15 @@ table.compare td.founding-col{background:rgba(245,166,35,.05);}
     </details>
     <details class="faq-item">
       <summary>What is a Founding Member?</summary>
-      <div class="faq-a">Founding Member is a limited offer for the first 500 ScalpClock traders: full Pro access at $1.99/month, locked for life, plus a personal referral link and recurring referral commissions.</div>
+      <div class="faq-a">Founding Member is a limited offer for the first 300 ScalpClock traders: full Pro access at $4.99/month, locked for life, plus a personal referral link and recurring referral commissions.</div>
     </details>
     <details class="faq-item">
-      <summary>How does the $1.99 Founding Member price work?</summary>
-      <div class="faq-a">You're charged $1.99 today if you claim your Founding Member spot directly, or after a 3-day free trial if you start from the Free plan instead. Either way, as long as your subscription stays active, that price never increases — even after the 500 spots are gone and new subscribers pay full Pro price.</div>
+      <summary>How does the $4.99 Founding Member price work?</summary>
+      <div class="faq-a">You're charged $4.99 today if you claim your Founding Member spot directly, or after a 3-day free trial if you start from the Free plan instead. Either way, as long as your subscription stays active, that price never increases — even after the 300 spots are gone and new subscribers pay full Pro price.</div>
     </details>
     <details class="faq-item">
       <summary>Is there a free trial for Founding Members?</summary>
-      <div class="faq-a">The Founding Member plan itself charges $1.99 immediately with no trial. If you'd like to try full Pro access free for 3 days first, start from the Free plan instead — it converts to the same $1.99/month Founding Member price automatically unless you cancel before the trial ends.</div>
+      <div class="faq-a">The Founding Member plan itself charges $4.99 immediately with no trial. If you'd like to try full Pro access free for 3 days first, start from the Free plan instead — it converts to the same $4.99/month Founding Member price automatically unless you cancel before the trial ends.</div>
     </details>
     <details class="faq-item">
       <summary>How does the referral program work?</summary>
@@ -817,7 +817,7 @@ table.compare td.founding-col{background:rgba(245,166,35,.05);}
       <p>Start learning for free — or lock in Founding Member access while spots remain.</p>
       <div class="final-cta-row">
         <a class="final-btn ghost" href="/login?tab=signup" onclick="if(typeof gtag==='function')gtag('event','free_signup_click')">Learn Free</a>
-        <button type="button" class="final-btn solid" onclick="startFoundingCheckout()">CLAIM $1.99 FOUNDING MEMBER</button>
+        <button type="button" class="final-btn solid" onclick="startFoundingCheckout()">CLAIM $4.99 FOUNDING MEMBER</button>
       </div>
     </div>
   </div>
@@ -958,7 +958,7 @@ async function startCheckout() {
   }
 
   // Founder Protection Intercept — never sent to Stripe checkout for the
-  // $19.99 Pro plan without a chance to switch to $1.99 Founding Member
+  // $19.99 Pro plan without a chance to switch to $4.99 Founding Member
   // first, whenever that offer is genuinely still active. Resolves
   // immediately with no modal shown at all if Founding isn't active
   // (sold out / ended) — see js/founder-guard.js.
@@ -1039,7 +1039,7 @@ async function startFoundingCheckout() {
     if (typeof gtag === 'function') gtag('event', 'founding_member_click');
     if (typeof gtag === 'function') gtag('event', 'founder_checkout_started');
     if (typeof gtag === 'function') gtag('event', 'founding_member_checkout_started');
-    // Founding Member card checkout never has a trial — $1.99 is charged
+    // Founding Member card checkout never has a trial — $4.99 is charged
     // immediately. checkout.js also hard-enforces this server-side
     // regardless of what's sent here (defense in depth). The 3-day trial
     // lives only on the Free card's startFreeTrialCheckout() below.
@@ -1128,7 +1128,7 @@ async function startFreeTrialCheckout() {
 // Reverts the Free card from the 3-day-trial offer back to the original
 // plain $0/no-card plan — called from loadFoundingStatus() only when the
 // founding_member offer (cap/cutoff) is no longer active. A trial that
-// converts to $1.99 must never be offered once the 500 spots are gone.
+// converts to $4.99 must never be offered once the 300 spots are gone.
 function showFreeCardFallback() {
   const priceArea = document.getElementById('freePriceArea');
   if (priceArea) priceArea.innerHTML = '<span class="amount">$0</span>';
@@ -1187,7 +1187,7 @@ async function loadFoundingStatus() {
   try {
     const res  = await fetch('/api/founding-status');
     const data = await res.json();
-    // Phase 10 (sold-out behavior): the Pro card's "not the $1.99 offer"
+    // Phase 10 (sold-out behavior): the Pro card's "not the $4.99 offer"
     // note only makes sense while Founding is genuinely active — hide it
     // rather than pointing users at an offer that no longer exists.
     const noFounderNote = document.getElementById('proNotFounderNote');
@@ -1218,18 +1218,19 @@ async function loadFoundingStatus() {
     if (noFounderNote) noFounderNote.style.display = '';
     if (savingsAnchor) savingsAnchor.style.display = '';
     document.getElementById('foundingCard').style.display = '';
-    document.getElementById('foundingCountdown').style.display = '';
+    // No end date (cutoff: null) means the offer is limited by spots only.
+    document.getElementById('foundingCountdown').style.display = data.cutoff ? '' : 'none';
     document.getElementById('foundingLimitText').textContent =
-      'Everything in Pro, locked at this price for life.';
-    startFoundingCountdown(new Date(data.cutoff).getTime());
+      `Everything in Pro, locked at this price for life. Limited to the first ${data.cap || 300} members.`;
+    if (data.cutoff) startFoundingCountdown(new Date(data.cutoff).getTime());
   } catch (e) {
     console.warn('founding status failed:', e.message);
     // Graceful fallback per spec: if the live number can't be retrieved,
     // don't fabricate availability — just show the generic cap statement.
     const limitText = document.getElementById('foundingLimitText');
-    if (limitText) limitText.textContent = 'Limited to the first 500 traders.';
+    if (limitText) limitText.textContent = 'Limited to the first 300 traders.';
     // Fail closed on the Free card's trial offer too — never offer a trial
-    // that converts to $1.99 without confirming the offer is still active.
+    // that converts to $4.99 without confirming the offer is still active.
     showFreeCardFallback();
   }
 }
@@ -1255,8 +1256,8 @@ async function loadReferralRate() {
       amtEl.textContent = `$${rate}/mo per active referral`;
       const capFilled = data.remaining <= 0;
       noteEl.textContent = capFilled
-        ? 'All 500 Founding spots are claimed, so every referral now earns the top rate, for as long as they stay subscribed.'
-        : `For as long as your referral stays subscribed — rising to $6.99/mo per referral once all ${data.cap || 500} Founding spots are claimed.`;
+        ? 'All 300 Founding spots are claimed, so every referral now earns the top rate, for as long as they stay subscribed.'
+        : `For as long as your referral stays subscribed — rising to $6.99/mo per referral once all ${data.cap || 300} Founding spots are claimed.`;
     }
   } catch (e) {
     console.warn('referral rate load failed:', e.message);

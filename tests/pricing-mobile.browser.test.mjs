@@ -90,7 +90,7 @@ try {
     if (/supabase-js/.test(request.url)) {
       await client.send('Fetch.fulfillRequest', { requestId, responseCode: 200, responseHeaders: [{ name: 'Content-Type', value: 'application/javascript' }], body: Buffer.from("window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:{user:{id:'test-user-mobile'}}}})}})}").toString('base64') });
     } else if (/founding-status/.test(request.url)) {
-      const body = JSON.stringify({ active: true, remaining: 12, cap: 500, cutoff: '2026-09-30T23:59:59Z' });
+      const body = JSON.stringify({ active: true, remaining: 12, cap: 300, cutoff: null });
       await client.send('Fetch.fulfillRequest', { requestId, responseCode: 200, responseHeaders: [{ name: 'Content-Type', value: 'application/json' }], body: Buffer.from(body).toString('base64') });
     } else {
       await client.send('Fetch.continueRequest', { requestId });

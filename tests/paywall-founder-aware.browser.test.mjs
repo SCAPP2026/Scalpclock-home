@@ -1,6 +1,6 @@
 /**
  * Verifies the REAL scalpchart.html / exitassistant.html paywall walls
- * become Founder-aware: a free/expired user sees the $1.99 value-based
+ * become Founder-aware: a free/expired user sees the $4.99 value-based
  * paywall when Founding is genuinely active, and the original generic
  * "Upgrade to Pro" copy otherwise — while anonymous visitors are unaffected.
  *
@@ -152,21 +152,21 @@ const EXTRACT_SUMMARY = `((() => {
 for (const pagePath of ['exitassistant.html', 'scalpchart.html']) {
   const active = await runOneCase({
     pagePath, sessionUser: { id: 'u1', app_metadata: { plan: 'free' } },
-    foundingStatus: { active: true, remaining: 10, cap: 500 }, extract: EXTRACT_SUMMARY,
+    foundingStatus: { active: true, remaining: 10, cap: 300 }, extract: EXTRACT_SUMMARY,
   });
   assert(active.hasFounderCopy, `[${pagePath}] free user + Founding active -> value-based "Founding Member Access" paywall shown`);
   assert(active.hasGoldCta, `[${pagePath}] paywall CTA links to /pricing#foundingCard`);
 
   const soldOut = await runOneCase({
     pagePath, sessionUser: { id: 'u1', app_metadata: { plan: 'free' } },
-    foundingStatus: { active: false, remaining: 0, cap: 500 }, extract: EXTRACT_SUMMARY,
+    foundingStatus: { active: false, remaining: 0, cap: 300 }, extract: EXTRACT_SUMMARY,
   });
   assert(soldOut.hasGenericUpgrade, `[${pagePath}] Founding sold out -> original "Upgrade to Pro" copy still shown (regression check)`);
   assert(!soldOut.hasFounderCopy, `[${pagePath}] Founding sold out -> no Founder-specific copy shown`);
 
   const anon = await runOneCase({
     pagePath, sessionUser: null,
-    foundingStatus: { active: true, remaining: 10, cap: 500 }, extract: EXTRACT_SUMMARY,
+    foundingStatus: { active: true, remaining: 10, cap: 300 }, extract: EXTRACT_SUMMARY,
   });
   assert(anon.hasSignupFlow, `[${pagePath}] anonymous visitor still sees the original "Sign Up Free to Preview" flow, unaffected`);
 }

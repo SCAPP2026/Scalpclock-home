@@ -106,7 +106,7 @@ export async function onRequest(context) {
         const hadTrial = session.metadata?.trial === '1';
         const hasPromo = Array.isArray(session.discounts) && session.discounts.length > 0;
 
-        // Founding Member claim must be recorded — and the 500-member cap
+        // Founding Member claim must be recorded — and the 300-member cap
         // enforced atomically (see claim_founding_member's advisory lock) —
         // BEFORE app_metadata is patched, so a claim that's rejected at the cap
         // can never leave an account reading founding_member:true with no
@@ -125,7 +125,7 @@ export async function onRequest(context) {
             // Extremely rare: checkout.js's pre-check passed but the atomic
             // claim still lost the race for the last spot (two payments
             // completing at the same instant). The customer has already been
-            // charged $1.99 by Stripe by this point, so still grant Pro access
+            // charged $4.99 by Stripe by this point, so still grant Pro access
             // — never leave a paying customer with nothing — just don't hand
             // out a Founder slot beyond the cap. Needs a human to reconcile
             // (refund to normal Pro pricing, or a manual cap exception);
@@ -269,7 +269,7 @@ export async function onRequest(context) {
           // This is also where a Founding Member trial's slot gets claimed —
           // deliberately deferred from checkout.session.completed (see that
           // handler's comment) to the trial's first real charge, so only
-          // paying members ever consume one of the 500 spots. Safe to run
+          // paying members ever consume one of the 300 spots. Safe to run
           // on every later renewal too: recordFoundingMember/claim_founding_member
           // is idempotent per stripe_subscription_id ('duplicate' once a
           // founding_members row already exists), so this just no-ops after
@@ -282,7 +282,7 @@ export async function onRequest(context) {
               // Same rare race as checkout.session.completed's cap-race log,
               // just reached via a different path: the trial ran for 3 days
               // and the cap filled from OTHER conversions in the meantime.
-              // The customer has already been charged $1.99 by Stripe — grant
+              // The customer has already been charged $4.99 by Stripe — grant
               // Pro access regardless, don't hand out a Founder slot beyond
               // the cap, and flag for manual reconciliation.
               console.error('FOUNDING CAP RACE at trial conversion: claim rejected after successful charge. user:', userId,
@@ -392,11 +392,11 @@ function generateReferralCode() {
   return Array.from(bytes, b => alphabet[b % alphabet.length]).join('');
 }
 
-// Founder count and cap are the same 500 used by checkout.js's pre-check and
+// Founder count and cap are the same 300 used by checkout.js's pre-check and
 // founding-status.js's public count — duplicated here rather than imported
 // per this codebase's existing "keep billing-critical constants in sync
 // across files" convention (see checkout.js's comment on FOUNDING_CAP).
-const FOUNDING_CAP_FOR_CLAIM = 500;
+const FOUNDING_CAP_FOR_CLAIM = 300;
 
 // Calls the atomic claim_founding_member() Postgres function (advisory-lock +
 // count-check + insert in one transaction — see the migration for why a plain
@@ -563,7 +563,7 @@ async function setReferralStatus(referredUserId, status, serviceKey) {
 // on the referral row itself) so existing referrals automatically jump from
 // $1.00 to $6.99/mo (referral_program_settings.commission_rate_post_cap,
 // raised from $1.99 on 2026-09-25 alongside the $19.99 Pro price) the
-// instant the 500th founding spot fills — no backfill needed. Returns null
+// instant the 300th founding spot fills — no backfill needed. Returns null
 // (meaning: create no commission) if the program is disabled or settings
 // can't be read — fails closed.
 async function getCurrentCommissionRate(serviceKey) {

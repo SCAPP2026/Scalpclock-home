@@ -146,8 +146,8 @@ h1 em{color:var(--green);font-style:normal;}
   </div>
 
   <div class="founder-badge" id="founderBadge">
-    <span class="fb-num" id="founderNum">Founder — of 500</span>
-    <span class="fb-sub">$1.99/month locked in</span>
+    <span class="fb-num" id="founderNum">Founder — of 300</span>
+    <span class="fb-sub">$4.99/month locked in</span>
   </div>
 
   <div class="checklist">
@@ -203,8 +203,8 @@ if (sessionId && typeof gtag === 'function') {
 if (isFounding) {
   document.getElementById('mainHeading').innerHTML = 'Welcome to ScalpClock — <em>You’re officially a Founding Member!</em>';
   document.getElementById('mainSubtitle').textContent = isTrial
-    ? 'Your 3-day free trial has started. Pro access is active now — you\'ll be charged $1.99 automatically when the trial ends, unless you cancel first.'
-    : 'You were charged $1.99 today. Pro access is now active.';
+    ? 'Your 3-day free trial has started. Pro access is active now — you\'ll be charged $4.99 automatically when the trial ends, unless you cancel first.'
+    : 'You were charged $4.99 today. Pro access is now active.';
 } else {
   document.getElementById('mainSubtitle').textContent = 'Your subscription is active — no trial, you were charged today. Every Pro feature is unlocked.';
 }
@@ -240,7 +240,7 @@ async function pollFounderNumber() {
       if (uid) {
         const { data } = await sb.from('founding_members').select('founder_number').eq('user_id', uid).maybeSingle();
         if (data?.founder_number) {
-          document.getElementById('founderNum').textContent = `Founder #${data.founder_number} of 500`;
+          document.getElementById('founderNum').textContent = `Founder #${data.founder_number} of 300`;
           document.getElementById('founderBadge').style.display = 'flex';
           return;
         }
