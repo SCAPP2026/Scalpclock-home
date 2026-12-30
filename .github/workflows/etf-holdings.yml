@@ -20,7 +20,8 @@ jobs:
         run: python3 scripts/update-etf-holdings.py
 
       - name: Sanity-check the generated module
-        run: node --input-type=module -e "const d=(await import('./functions/lib/etf-holdings-data.js')).default; if(!d.etfs.SPY.holdings.length) throw new Error('SPY holdings empty'); console.log(Object.entries(d.etfs).map(([k,v])=>k+': '+v.method+' '+v.asOf).join(' | '))"
+        run: |
+          node --input-type=module -e "const d=(await import('./functions/lib/etf-holdings-data.js')).default; if(!d.etfs.SPY.holdings.length) throw new Error('SPY holdings empty'); console.log(Object.entries(d.etfs).map(([k,v])=>k+': '+v.method+' '+v.asOf).join(' | '))"
 
       - name: Commit if changed
         run: |
