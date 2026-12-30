@@ -340,7 +340,7 @@ async function init() {
   document.getElementById('founderView').style.display = 'block';
   const plan = session.user.app_metadata?.plan;
   document.getElementById('statMembership').textContent =
-    '$1.99/mo · ' + (plan === 'pro' ? 'ACTIVE' : plan === 'expired' ? 'EXPIRED' : plan === 'trial' ? 'TRIAL' : (plan || '—').toUpperCase());
+    'Founder rate · ' + (plan === 'pro' ? 'ACTIVE' : plan === 'expired' ? 'EXPIRED' : plan === 'trial' ? 'TRIAL' : (plan || '—').toUpperCase());
   await loadDashboard();
   await loadNotifications();
   loadPayoutMethod();

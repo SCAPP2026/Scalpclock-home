@@ -1,5 +1,5 @@
 // ── FounderNav — swaps a page's top-nav "Learn Free" signup CTA to the
-// live $1.99 Founding Member offer, mirroring the exact pattern already
+// live $4.99 Founding Member offer, mirroring the exact pattern already
 // proven on the homepage hero (see index.html's initHeroCta()). Reuses
 // FounderCTA's own lookups — no new network calls, no new eligibility
 // logic. Falls back to leaving the nav CTA untouched for every other
@@ -21,7 +21,7 @@
         const el = document.getElementById(id);
         if (!el) return;
         el.href = '/pricing#foundingCard';
-        el.textContent = '🔥 $1.99 Founding Member';
+        el.textContent = '🔥 $4.99 Founding Member';
         el.addEventListener('click', () => {
           if (typeof global.gtag === 'function') {
             global.gtag('event', 'nav_founding_cta_click');

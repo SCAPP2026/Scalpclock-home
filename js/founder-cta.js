@@ -1,6 +1,6 @@
 // ── FounderCTA — reusable Founding Member promo banner + mobile sticky bar ──
 // Deployed across high-intent pages (homepage, ScalpCharts, Replay, Exit
-// Assistant, Signals, ORB Signal Engine) to keep the $1.99 Founding Member
+// Assistant, Signals, ORB Signal Engine) to keep the $4.99 Founding Member
 // offer visible without re-nagging users who don't need to see it:
 //   - Active Founding Members  -> "you're already locked in" badge, no CTA
 //   - Active Pro subscribers    -> nothing rendered at all
@@ -93,7 +93,7 @@
     // generic "already paying, no nag" check below must not short-circuit
     // before this one runs, or every Founder would silently see nothing.
     if (state.isFounder) {
-      container.innerHTML = `<div class="fc-badge">🏆 You're a Founding Member — locked in at $1.99/month for life.</div>`;
+      container.innerHTML = `<div class="fc-badge">🏆 You're a Founding Member — your Founder price is locked in for life.</div>`;
       return;
     }
     if (state.plan === 'pro' || state.plan === 'trial') return; // already an active paying (non-Founder) member — no nag
@@ -103,10 +103,10 @@
       <div class="fc-banner ${mode === 'compact' ? 'compact' : ''}">
         <div class="fc-banner-copy">
           <div class="fc-banner-eyebrow">🔥 Founding Member Pricing</div>
-          <div class="fc-banner-h">Full Pro access for $1.99/month — locked for life</div>
+          <div class="fc-banner-h">Full Pro access for $4.99/month — locked for life</div>
           ${mode === 'compact' ? '' : '<div class="fc-banner-sub">First 500 members only. Charged today, no trial.</div>'}
         </div>
-        <a class="fc-banner-btn" href="/pricing#foundingCard" data-fc-cta>CLAIM MY $1.99 FOUNDER PRICE →</a>
+        <a class="fc-banner-btn" href="/pricing#foundingCard" data-fc-cta>CLAIM MY $4.99 FOUNDER PRICE →</a>
       </div>`;
 
     const btn = container.querySelector('[data-fc-cta]');
@@ -134,7 +134,7 @@
     el.className = 'fc-sticky';
     el.innerHTML = `
       <div class="fc-sticky-copy">
-        <div class="fc-sticky-h">🔥 $1.99 Founder Price</div>
+        <div class="fc-sticky-h">🔥 $4.99 Founder Price</div>
         <div class="fc-sticky-sub">Locked for life</div>
       </div>
       <a class="fc-sticky-btn" href="/pricing#foundingCard" data-fc-sticky-cta>CLAIM MY SPOT</a>

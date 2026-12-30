@@ -134,7 +134,7 @@ async function handleCheckout(env, request) {
 
   // Re-check eligibility server-side — never trust the client's claim that
   // the offer is still active. A cached page or a direct API call after
-  // the 500th spot (or past the cutoff date) must not still get $1.99/mo.
+  // the 500th spot (or past the cutoff date) must not still get $4.99/mo.
   if (isFounding) {
     if (!env.SUPABASE_SERVICE_ROLE_KEY) {
       return json({ error: 'Founding Member offer is not available right now.' }, 400);
@@ -142,7 +142,7 @@ async function handleCheckout(env, request) {
     const { active: stillActive, reason } = await isFoundingOfferActive(env.SUPABASE_SERVICE_ROLE_KEY);
     if (!stillActive) {
       const message = reason === 'cap'
-        ? 'Founding Member spots are full. The first 500 Founders have already claimed the $1.99 lifetime Founder rate.'
+        ? 'Founding Member spots are full. The first 500 Founders have already claimed the $4.99 lifetime Founder rate.'
         : 'The Founding Member offer has ended.';
       return json({ error: message }, 400);
     }
@@ -164,7 +164,7 @@ async function handleCheckout(env, request) {
   // — Pro checkout stays trial-less regardless of what's sent (isFounding
   // gates that below). There are now two distinct ways to become a Founding
   // Member, both hitting this same tier: the Founding Member card charges
-  // $1.99 immediately (trial:false — the pricing.html/index.html CTA still
+  // $4.99 immediately (trial:false — the pricing.html/index.html CTA still
   // hardcodes this), and the Free card's "Start 3-Day Free Trial" button
   // sends trial:true. Trusting the client's `trial` flag here is safe
   // (unlike the 2026-08 bug that removed this) because the 500-cap is
@@ -194,7 +194,7 @@ async function handleCheckout(env, request) {
   });
 
   // Card is required upfront (not deferred) so Stripe can auto-charge the
-  // $1.99 the moment the trial ends without a second checkout step — the
+  // $4.99 the moment the trial ends without a second checkout step — the
   // Founder slot itself is NOT claimed here (see webhook.js's
   // invoice.payment_succeeded handler); this only affects billing.
   if (isTrialSession) {
